@@ -1463,8 +1463,7 @@
   removes the instance; a backup still <code>Running</code> once the instance is gone
   is marked <code>Failed</code>. The deletion also releases the finalizer of the
   instance's <code>OdooRestore</code>s, after it dropped what they made, so restores
-  deleted together with their instance (<code>kubectl delete
-  odoorestore,odoodeployment --all</code>, or an Argo CD or Helm uninstall) take
+  deleted together with their instance (<code>kubectl delete odoorestore,odoodeployment --all</code>, or an Argo CD or Helm uninstall) take
   their kept databases with them as well.</li>
 <li><code>spec.database.name</code> and the <code>nameFromSecret</code> selector are immutable so a
   rename can never orphan or drop the wrong database. Changing the value inside

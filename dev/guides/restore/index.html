@@ -1775,8 +1775,7 @@ never swapped in.</p>
   (the agent reads it from the restore journal on the data volume).</li>
 <li>When it left none, and no pod of the Job got as far as the main container,
   nothing was swapped: the restore fails, and the message names the step
-  that failed and why (for example <code>failed in step load: OOMKilled (exit
-  code 137)</code>).</li>
+  that failed and why (for example <code>failed in step load: OOMKilled (exit code 137)</code>).</li>
 <li>While the Job's pod cannot start (it cannot be scheduled, a Secret it
   names is missing, its image cannot be pulled, or it waits for a volume
   attached to another node), <code>status.message</code> and the instance's <code>Degraded</code>
@@ -1793,16 +1792,14 @@ never swapped in.</p>
   finished.</li>
 </ul>
 <p>How a started swap is finished: the retry runs the Job in a mode that only
-finishes the swap (<code>odoo-backup restore --finish-swap</code>, or <code>undo
---finish-swap</code>), a single container reading the restore journal on the data
+finishes the swap (<code>odoo-backup restore --finish-swap</code>, or <code>undo --finish-swap</code>), a single container reading the restore journal on the data
 volume. It needs neither the backup nor its store, so it goes on even when
 the OdooBackup, the store or its Secret was deleted meanwhile, or
 <code>spec.backup.stores</code> changed. When only an attempt without a result made the
 swap look started, the retry runs the whole restore again while its source
 can still be found, and otherwise the finishing mode; that mode changes
 nothing when the journal shows the swap never started, and the restore then
-fails with the live data untouched (<code>nothing to finish: the restore journal
-shows the swap has not started</code>).</p>
+fails with the live data untouched (<code>nothing to finish: the restore journal shows the swap has not started</code>).</p>
 <pre class="mermaid"><code>flowchart TD
   start([OdooRestore: Odoo is stopped]) --&gt; load["Load the backup beside the live data:&lt;br/&gt;database db_restore_suffix, its filestore"]
   load --&gt; check[Check row counts, attachments&lt;br/&gt;and a sample of checksums]
